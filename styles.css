@@ -90,6 +90,17 @@ textarea {
 
 .layout.form-collapsed {
   grid-template-columns: minmax(0, 1.6fr) 320px;
+  align-items: start;
+}
+
+.layout.form-collapsed .panel-calendar {
+  grid-column: 1;
+  margin-top: 0;
+}
+
+.layout.form-collapsed .panel-list {
+  grid-column: 2;
+  margin-top: 0;
 }
 
 .panel {
@@ -532,6 +543,10 @@ textarea {
 }
 
 @media (max-width: 1240px) {
+  .hero {
+    padding: 24px;
+  }
+
   .layout {
     grid-template-columns: 1fr;
   }
@@ -539,34 +554,162 @@ textarea {
   .layout.form-collapsed {
     grid-template-columns: 1fr;
   }
+
+  .layout.form-collapsed .panel-calendar,
+  .layout.form-collapsed .panel-list {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    width: min(100% - 20px, 1000px);
+    margin: 12px auto 24px;
+  }
+
+  .hero {
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  .hero-actions {
+    width: 100%;
+  }
+
+  .hero-actions .ghost-button {
+    flex: 1 1 180px;
+    text-align: center;
+  }
+
+  .panel {
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  .calendar-toolbar {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  #calendarTitle {
+    min-width: 0;
+    flex: 1;
+  }
 }
 
 @media (max-width: 760px) {
-  .app-shell {
-    width: min(100% - 20px, 1000px);
-    margin-top: 10px;
+  .hero,
+  .panel-calendar .panel-header {
+    flex-direction: column;
   }
 
-  .hero,
-  .panel-calendar .panel-header,
-  .panel-header-collapsible {
+  .grid-two,
+  .inline-actions,
+  .form-actions,
+  .date-card-top,
+  .date-card-actions,
+  .card-top,
+  .card-actions,
+  .card-tags {
+    grid-template-columns: 1fr;
     flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .ghost-button,
+  .primary-button,
+  .secondary-button,
+  .ghost-button {
+    width: 100%;
   }
 
   .calendar {
     gap: 8px;
   }
 
+  .weekday,
   .calendar-cell {
-    min-height: 92px;
-    padding: 10px;
+    border-radius: 14px;
   }
 
   .weekday {
-    font-size: 0.78rem;
+    padding: 8px 4px;
+    font-size: 0.75rem;
+  }
+
+  .calendar-cell {
+    min-height: 78px;
+    padding: 8px;
+  }
+
+  .calendar-cell header {
+    margin-bottom: 8px;
+    font-size: 0.88rem;
+  }
+
+  .availability-count {
+    min-width: 22px;
+    min-height: 22px;
+    font-size: 0.72rem;
   }
 
   .match-name {
-    font-size: 0.76rem;
+    padding: 4px 6px;
+    font-size: 0.72rem;
+  }
+
+  .date-panel,
+  .date-applicant-card,
+  .applicant-card {
+    padding: 14px;
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .app-shell {
+    width: calc(100% - 16px);
+    margin: 8px auto 18px;
+  }
+
+  .hero {
+    padding: 16px;
+    gap: 16px;
+    border-radius: 18px;
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+  }
+
+  .hero h1 {
+    font-size: 1.7rem;
+  }
+
+  .hero-copy,
+  .panel-header p,
+  .date-panel p,
+  .applicant-card p,
+  .date-applicant-card p {
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .panel {
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .calendar {
+    gap: 6px;
+  }
+
+  .calendar-cell {
+    min-height: 70px;
+    padding: 7px;
+  }
+
+  .match-list {
+    gap: 4px;
   }
 }
